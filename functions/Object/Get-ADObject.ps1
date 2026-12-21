@@ -401,11 +401,16 @@
         # the assignment even when the caller passed Base explicitly.
         if ($PSBoundParameters.ContainsKey('SearchScope')) { $ds.SearchScope = $SearchScope }
         if ($SearchBase) {
-            if ($SearchBase -match "[A-Za-z]+://.+") {
-                $ds.SearchRoot = $SearchBase
+            # A bare DN is bound on the requested server with the requested
+            # credentials, like the default search root
+            $sSearchRoot = if ($SearchBase -match "[A-Za-z]+://.+") {
+                $SearchBase
+            } elseif ($Server) {
+                $sLdapProtocol + $Server + "/" + $SearchBase
             } else {
-                $ds.SearchRoot = $sLdapProtocol + $SearchBase
+                $sLdapProtocol + $SearchBase
             }
+            $ds.SearchRoot = Connect-DirectoryEntry -Server $sSearchRoot -Credential $Credential
         }
         if ($PSBoundParameters.ContainsKey('SecurityMasks')) { $ds.SecurityMasks = $SecurityMasks }
         # In -Path mode AND in the DN fast-path of -Identity ($bDN, single DN
