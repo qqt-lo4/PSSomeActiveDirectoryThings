@@ -36,7 +36,7 @@ function ConvertFrom-ADDnsRecordData {
     }
 
     # The TTL is stored in big-endian order
-    $ttl = [uint32](($Data[12] -shl 24) -bor ($Data[13] -shl 16) -bor ($Data[14] -shl 8) -bor $Data[15])
+    $ttl = ([uint32]$Data[12] -shl 24) -bor ([uint32]$Data[13] -shl 16) -bor ([uint32]$Data[14] -shl 8) -bor [uint32]$Data[15]
 
     # The record payload follows the header
     $payload = New-Object byte[] $length
