@@ -40,7 +40,7 @@ function Export-ADTimeReport {
 
     .EXAMPLE
         Export-ADTimeReport -FolderPath C:\Exports `
-            -Domain 'stago.grp', 'us.am.stago.grp'
+            -Domain 'contoso.com', 'us.am.contoso.com'
 
     .NOTES
         Author  : Loic Ade

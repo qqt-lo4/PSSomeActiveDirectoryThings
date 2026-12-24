@@ -58,7 +58,7 @@ function Get-ADGroupPolicyNetworkProfile {
 
     .EXAMPLE
         Get-ADGroupPolicyNetworkProfile -GPOId '{2A4D75CB-7CFB-4A53-89E1-0E1A9EFB16B0}' `
-            -Server 'stago.grp'
+            -Server 'contoso.com'
 
     .NOTES
         Author  : Loic Ade

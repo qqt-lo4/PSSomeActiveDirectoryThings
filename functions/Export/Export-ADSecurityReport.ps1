@@ -294,7 +294,7 @@ function Export-ADSecurityReport {
         # Always enumerate the full forest first. The full
         # parent/child map is what the sidebar tree uses: if we
         # restricted to scope domains too early, intermediate
-        # parents (e.g. stago.grp when only cn.stago.grp is in
+        # parents (e.g. contoso.com when only cn.contoso.com is in
         # scope) would disappear and the tree would render
         # orphans flat. $aDomains stays as the SET FOR PROCESSING
         # (per-domain phase walk); $aDisplayDomains is the
@@ -486,7 +486,7 @@ function Export-ADSecurityReport {
         # (plus their ancestors as notFilterable rows for hierarchy
         # context). Without this, every perim tab would mirror the
         # forest-wide union list - the Filers tab would offer es.eu,
-        # de.eu, au.stago, ... even though no filer lives there.
+        # de.eu, au.contoso, ... even though no filer lives there.
         foreach ($oPerim in $hPerimData.Values) {
             $hPerimDisplay = @{}
             foreach ($sDns in $oPerim.ScopeDomains.Keys) {
@@ -845,7 +845,7 @@ function Export-ADSecurityReport {
                     -PercentComplete (Get-DomainStepProgress -Idx $iDomainIdx -Count $iDomainCount -Start 20 -End 65 -Step 0.15)
 
                 try {
-                    # Convert FQDN to DN; e.g., "grp.stago.au" → "DC=grp,DC=stago,DC=au".
+                    # Convert FQDN to DN; e.g., "grp.contoso.au" → "DC=grp,DC=contoso,DC=au".
                     # AD always returns DNs in this form, so direct string comparison
                     # against $oOU.DistinguishedName values is safe.
                     $sDomainDN = "DC=" + ($sDomainName -replace '\.', ',DC=')
@@ -1467,7 +1467,7 @@ function Export-ADSecurityReport {
                         # first, then each OU level, with siblings ordered
                         # alphabetically. The trick is to reverse the DN so
                         # alphabetical sort produces a tree order
-                        # ("DC=grp,DC=stago,DC=au,OU=Sites,OU=Melbourne" reads
+                        # ("DC=grp,DC=contoso,DC=au,OU=Sites,OU=Melbourne" reads
                         # parent → child, then plain string sort just works).
                         # GPOs without in-scope settings are grayed out.
                         # Track WMI filter usage per (domain, filter name) so the
