@@ -135,6 +135,9 @@ A PowerShell module for Active Directory management: user, computer, group and o
 | `Unlock-User` | Unlocks one or more locked AD user accounts |
 | `Add-ADUserManagedUsers` | Sets a user as the manager of one or more AD users |
 | `Update-ADUserManager` | Updates the manager for one or more AD users |
+| `Add-ADUserPrimaryComputer` | Adds computers to a user's primary computers (msDS-PrimaryComputer) |
+| `Remove-ADUserPrimaryComputer` | Removes computers from a user's primary computers (msDS-PrimaryComputer) |
+| `Get-ADPrimaryComputerLink` | Returns a user's primary computers or a computer's primary users, read fresh from AD |
 
 ## Requirements
 
